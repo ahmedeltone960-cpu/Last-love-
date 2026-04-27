@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>❤️ Mariam</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background:#8B0000;
+  color:white;
+  text-align:center;
+}
+
+/* login */
+#login {
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+input,button {
+  padding:10px;
+  border-radius:10px;
+  border:none;
+  margin:5px;
+}
+
+/* content */
+.container {
+  display:none;
+  padding:20px;
+}
+
+/* music */
+.music-box {
+  background:#a00000;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:20px;
+}
+
+/* counter */
+.counter {
+  background:#a00000;
+  padding:15px;
+  border-radius:15px;
+  margin-bottom:10px;
+  font-size:18px;
+}
+
+/* romantic line */
+.sub-counter {
+  margin-bottom:20px;
+  font-size:16px;
+  opacity:0.9;
+  animation: fadeText 3s infinite;
+}
+
+@keyframes fadeText {
+  0% {opacity:0.4;}
+  50% {opacity:1;}
+  100% {opacity:0.4;}
+}
+
+/* posts */
+.post {
+  background:#a00000;
+  margin:20px auto;
+  width:90%;
+  border-radius:20px;
+  padding:15px;
+
+  opacity:0;
+  transform:translateY(50px);
+  transition:0.8s;
+}
+
+.post.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.post img {
+  width:100%;
+  border-radius:15px;
+}
+
+.post-text {
+  margin-top:10px;
+  background:#800000;
+  border-radius:10px;
+  padding:10px;
+}
+
+/* msg */
+.msg {
+  margin-top:20px;
+  font-size:22px;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- login -->
+<div id="login">
+  <h2>ادخل الباسورد 🔐</h2>
+  <input type="password" id="pass">
+  <button onclick="check()">دخول ❤️</button>
+</div>
+
+<!-- content -->
+<div class="container" id="content">
+
+  <!-- music -->
+  <div class="music-box">
+    <iframe width="100%" height="200"
+    src="https://www.youtube.com/embed/Qdj_0hJLoXo"></iframe>
+    <p>دي اقل حاجه طالعه من قلبي ليكي يا مريم ❤️</p>
+  </div>
+
+  <!-- counter -->
+  <div class="counter" id="counter"></div>
+  <div class="sub-counter" id="subCounter"></div>
+
+  <!-- posts -->
+  <div class="post">
+    <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/203fee26-2059-4196-ac47-be47433c89ee.jpg">
+    <div class="post-text">(يوم عمري ما نسيته يا ماما)</div>
+  </div>
+
+  <div class="post">
+    <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/021322b3-3ee3-4043-b2ac-f50035865f79.jpg">
+    <div class="post-text">(والوقت ده انت كنتي قمر فيه يا عمري)</div>
+  </div>
+
+  <div class="post">
+    <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/571a34d8-3bbd-4d48-b9b4-d0f6cd55f824.webp">
+    <div class="post-text">(وهنا بق أنا كنت اسعد انسان اني شايفك قدامي)</div>
+  </div>
+
+  <div class="post">
+    <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/99b2061d-2827-4d7d-85c1-9be1491a9ab3.jpg">
+    <div class="post-text">(كان نفسي نبق مع بعض وقت اكتر وقتها)</div>
+  </div>
+
+  <div class="post">
+    <img src="https://i.supaimg.com/d9dda781-ff0f-4777-a087-cd2dec0b4b9c/eb63c354-a6a4-4622-bb7b-621bf850f186.jpg">
+    <div class="post-text">(وهنا بق كان لازم احضنك وقتها م حلاوتك يا اغلى من عمري)</div>
+  </div>
+
+  <button onclick="openMsg()">افتح الرسالة ❤️</button>
+  <div class="msg" id="msg"></div>
+
+</div>
+
+<script>
+
+/* login */
+function check(){
+  if(document.getElementById("pass").value==="31/12/2025"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("content").style.display="block";
+  } else {
+    alert("غلط 😅");
+  }
+}
+
+/* LOVE COUNTER */
+let startDate = new Date("2025-12-31T18:11:00");
+
+function updateCounter(){
+  let now = new Date();
+  let diff = now - startDate;
+
+  let days = Math.floor(diff / (1000*60*60*24));
+  let hours = Math.floor((diff / (1000*60*60)) % 24);
+  let minutes = Math.floor((diff / (1000*60)) % 60);
+  let seconds = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("counter").innerHTML =
+  `❤️ احنا مع بعض بقالنا ${days} يوم و ${hours} ساعة و ${minutes} دقيقة و ${seconds} ثانية 💞`;
+}
+
+setInterval(updateCounter,1000);
+
+/* romantic changing text */
+let texts = [
+  "من يوم ما قابلتك وأنا مش زي الأول ❤️",
+  "كل يوم بحبك أكتر من اللي قبله 💞",
+  "وجودك خلاني أحلى إنسان 🥹",
+  "إنتي الحاجه الحلوة اللي في حياتي 💖"
+];
+
+let i=0;
+setInterval(()=>{
+  document.getElementById("subCounter").innerHTML = texts[i];
+  i = (i+1) % texts.length;
+},3000);
+
+/* scroll animation */
+function reveal(){
+  document.querySelectorAll(".post").forEach(post=>{
+    if(post.getBoundingClientRect().top < window.innerHeight - 100){
+      post.classList.add("show");
+    }
+  });
+}
+
+window.addEventListener("scroll",reveal);
+window.addEventListener("load",reveal);
+
+/* message */
+let text = `بحبك لآخر عمري ❤️`;
+
+function openMsg(){
+  let msg=document.getElementById("msg");
+  msg.style.display="block";
+  msg.innerHTML="";
+  let i=0;
+
+  function type(){
+    if(i<text.length){
+      msg.innerHTML+=text[i];
+      i++;
+      setTimeout(type,25);
+    }
+  }
+  type();
+}
+
+</script>
+
+</body>
+</html>
